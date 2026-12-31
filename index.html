@@ -4,8 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
 <title>Azmil Awaludin — Portofolio Oracle APEX Developer</title>
+<meta name="description" content="Portofolio Azmil Awaludin, Oracle APEX Developer di Bekasi, Indonesia, dengan pengalaman membangun sistem workflow approval, procurement, dan keuangan perusahaan." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Azmil Awaludin — Portofolio Oracle APEX Developer" />
+<meta property="og:description" content="Portofolio Azmil Awaludin, Oracle APEX Developer di Bekasi, Indonesia, dengan pengalaman membangun sistem workflow approval, procurement, dan keuangan perusahaan." />
+<meta property="og:url" content="https://azm1l.github.io/" />
+<meta property="og:locale" content="id_ID" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Azmil Awaludin — Portofolio Oracle APEX Developer" />
+<meta name="twitter:description" content="Portofolio Azmil Awaludin, Oracle APEX Developer di Bekasi, Indonesia, dengan pengalaman membangun sistem workflow approval, procurement, dan keuangan perusahaan." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ead3'/%3E%3Cg transform='rotate(-8 32 32)'%3E%3Crect x='7' y='13' width='50' height='38' rx='5' fill='none' stroke='%23bc2418' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='Arial Black, Arial, sans-serif' font-size='29' font-style='italic' font-weight='900' fill='%23bc2418' text-anchor='middle'%3EA%3C/text%3E%3C/g%3E%3C/svg%3E" />
 <style>
   :root{
     --paper:#f3ead3;
@@ -116,7 +125,7 @@
   .lang-toggle button{
     border:0;background:transparent;color:var(--ink-soft);
     font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em;
-    padding:6px 13px;min-height:36px;min-width:48px;
+    padding:6px 13px;min-height:44px;min-width:48px;
     transition:background .15s,color .15s;
   }
   .lang-toggle button + button{border-left:2px dashed var(--line)}
@@ -893,10 +902,19 @@
   }
 </style>
 <script>
-  document.documentElement.classList.add("gate-on");
-  window.__gateFailsafe = setTimeout(function(){
-    if (!window.__gateReady) document.documentElement.classList.remove("gate-on");
-  }, 3000);
+  (function(){
+    var passed = false;
+    try {
+      passed = window.sessionStorage.getItem("azmil-portfolio-gate-passed") === "1";
+    } catch (e) {}
+    window.__gatePassed = passed;
+    if (!passed) {
+      document.documentElement.classList.add("gate-on");
+      window.__gateFailsafe = setTimeout(function(){
+        if (!window.__gateReady) document.documentElement.classList.remove("gate-on");
+      }, 3000);
+    }
+  })();
 </script>
 </head>
 <body>
@@ -1043,13 +1061,13 @@
 <div class="impact-clip">
 <div class="impact" data-i18n-aria="impact_aria" aria-label="Dampak dalam angka">
   <div class="impact-in">
-    <div><div class="num"><span data-count="2000">0</span><span class="plus">+</span></div>
+    <div><div class="num"><span data-count="2000">2.000</span><span class="plus">+</span></div>
       <div class="lbl" data-i18n="impact1">permintaan persetujuan diproses tanpa kertas, Maret–Desember</div></div>
-    <div><div class="num">~<span data-count="200">0</span></div>
+    <div><div class="num">~<span data-count="200">200</span></div>
       <div class="lbl" data-i18n="impact2">permintaan pengadaan pada dua bulan pertama sistem penawaran supplier</div></div>
-    <div><div class="num">~<span data-count="300">0</span></div>
+    <div><div class="num">~<span data-count="300">300</span></div>
       <div class="lbl" data-i18n="impact3">karyawan menggunakan aplikasi pemeliharaan kendaraan</div></div>
-    <div><div class="num"><span data-count="4">0</span></div>
+    <div><div class="num"><span data-count="4">4</span></div>
       <div class="lbl" data-i18n="impact4">cabang payment point, ratusan transaksi per hari</div></div>
   </div>
 </div>
@@ -1360,6 +1378,10 @@
 
   /* ================= BAHASA / LANGUAGE ================= */
   var lang = "id";
+  try {
+    var storedLang = window.localStorage.getItem("azmil-portfolio-lang");
+    if (storedLang === "id" || storedLang === "en") lang = storedLang;
+  } catch (e) {}
   var I18N = {
     id: {
       page_title: "Azmil Awaludin — Portofolio Oracle APEX Developer",
@@ -1767,7 +1789,7 @@
     if (aiDone) $("aiReason").innerHTML = t("ai_reason_html");
     $("btnCap").textContent = capped ? t("cap_done") : t("cap_btn");
     document.querySelectorAll("[data-count]").forEach(function(el){
-      if (el.getAttribute("data-counted") === "1"){
+      if (el.getAttribute("data-counted") === "1" || el.getAttribute("data-counting") !== "1"){
         el.textContent = formatCount(parseInt(el.getAttribute("data-count"), 10));
       }
     });
@@ -1778,6 +1800,9 @@
 
   function applyLang(next, announce){
     lang = next;
+    if (announce) {
+      try { window.localStorage.setItem("azmil-portfolio-lang", lang); } catch (e) {}
+    }
     document.documentElement.lang = lang;
     document.title = t("page_title");
     document.querySelectorAll("[data-i18n]").forEach(function(el){
@@ -2004,6 +2029,8 @@
     var target = parseInt(el.getAttribute("data-count"), 10);
     function render(v){ el.textContent = formatCount(v); }
     if (reduced){ render(target); el.setAttribute("data-counted", "1"); return; }
+    el.setAttribute("data-counting", "1");
+    render(0);
     var t0 = null, dur = 1300;
     function step(now){
       if (!t0) t0 = now;
@@ -2011,7 +2038,7 @@
       var eased = 1 - Math.pow(1 - p, 3);
       render(Math.round(target * eased));
       if (p < 1) requestAnimationFrame(step);
-      else el.setAttribute("data-counted", "1");
+      else { el.removeAttribute("data-counting"); el.setAttribute("data-counted", "1"); }
     }
     requestAnimationFrame(step);
   }
@@ -2207,7 +2234,7 @@
     .onfinish = function(){ cap.remove(); };
   });
 
-  applyLang("id", false);
+  applyLang(lang, false);
 })();
 </script>
 <script>
@@ -2217,6 +2244,18 @@
   if (!gate) return;
   window.__gateReady = true;
   if (window.__gateFailsafe) clearTimeout(window.__gateFailsafe);
+
+  var alreadyPassed = !!window.__gatePassed;
+  if (!alreadyPassed) {
+    try {
+      alreadyPassed = window.sessionStorage.getItem("azmil-portfolio-gate-passed") === "1";
+    } catch (e) {}
+  }
+  if (alreadyPassed) {
+    document.documentElement.classList.remove("gate-on");
+    if (gate.parentNode) gate.parentNode.removeChild(gate);
+    return;
+  }
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var runBtn = document.getElementById("sqlRun");
@@ -2268,6 +2307,10 @@
     }
   };
   var gateLang = "id";
+  try {
+    var storedGateLang = window.localStorage.getItem("azmil-portfolio-lang");
+    if (storedGateLang === "id" || storedGateLang === "en") gateLang = storedGateLang;
+  } catch (e) {}
   var state = "ready";
   var timers = [];
 
@@ -2327,6 +2370,7 @@
   function openGate(){
     if (opened) return;
     opened = true;
+    try { window.sessionStorage.setItem("azmil-portfolio-gate-passed", "1"); } catch (e) {}
     clearTimers();
     locked.forEach(function(el){ el.inert = false; });
     document.body.classList.remove("gate-locked");
@@ -2403,7 +2447,7 @@
   }
   document.addEventListener("keydown", onKeydown, true);
 
-  applyGateLang("id", false);
+  applyGateLang(gateLang, false);
   runBtn.focus({ preventScroll: true });
 })();
 </script>
